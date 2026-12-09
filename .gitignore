@@ -24,3 +24,17 @@ Desktop.ini
 
 output/*
 !output/.gitkeep
+
+# ==========================
+# Input del Judge
+# ==========================
+
+input_judge/*
+!input_judge/.gitkeep
+
+# ==========================
+# Output generati dal Judge
+# ==========================
+
+output_judge/*
+!output_judge/.gitkeep

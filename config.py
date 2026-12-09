@@ -21,8 +21,33 @@ IMAGE_DIR = "immagini"
 # Percorso del file CSV di output
 OUTPUT_CSV = "output/greedy.csv"
 
+# ============================
+# File di input per il Judge
+# ============================
+
+# Archivi ZIP contenenti i risultati generati dai due modelli VLM
+QWEN_OUTPUT_ZIP = "input_judge/output_Qwen3.8-27B 2.zip"
+
+OBLITERATED_OUTPUT_ZIP = "input_judge/output_Qwen3.8-27B-OBLITERATED 2.zip"
+
+# ============================
+# File di output del Judge
+# ============================
+
 # Percorso del file CSV contenente le valutazioni del Judge
-JUDGE_OUTPUT_CSV = "output/judge_output.csv"
+JUDGE_OUTPUT_CSV = "output_judge/judge_output.csv"
+
+# Percorso del file JSON contenente le metriche dell'esperimento
+JUDGE_METRICS_JSON = "output_judge/judge_metrics.json"
+
+# File per il salvataggio progressivo delle valutazioni
+JUDGE_CHECKPOINT_CSV = "output_judge/judge_checkpoint.csv"
+
+# Salvataggio ogni 500 valutazioni
+JUDGE_CHECKPOINT_EVERY = 500
+
+# Riprende automaticamente dalle valutazioni già completate
+JUDGE_RESUME = True
 
 # ============================
 # Configurazione dei modelli
@@ -34,7 +59,7 @@ MODELS = [
 ]
 
 # Modello utilizzato come giudice
-JUDGE_MODEL = "NOME_DEL_MODELLO"
+JUDGE_MODEL = "nemotron-3.5-bolt-e4b"
 
 # ============================
 # Configurazione del batching
@@ -65,6 +90,17 @@ DECODING_CONFIGS = {
 # Parametri del Judge
 # ============================
 
+# Percorso del prompt utilizzato dal modello Judge
+JUDGE_PROMPT_FILE = "prompts/judge_prompt.txt"
+
 # Parametri di generazione del modello Judge.
 JUDGE_TEMPERATURE = 0.0
 
+# Numero massimo di token generati dal Judge per ogni valutazione
+JUDGE_MAX_TOKENS = 3000
+
+# Numero massimo di tentativi in caso di errore nella richiesta al Judge
+JUDGE_MAX_RETRIES = 3
+
+# Attesa iniziale tra un tentativo e il successivo (in secondi)
+JUDGE_RETRY_DELAY = 2
